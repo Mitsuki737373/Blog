@@ -1,0 +1,242 @@
+/* RESET DASAR */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    height: 60px;
+    width: 100%;
+    background-color: rgb(79, 108, 224);
+    padding: 0 30px;
+    z-index: 1000;
+}
+
+.banner a {
+    color: white;
+    font-size: 24px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    font-size: 18px;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+/* HOVER EFFECT */
+nav a:hover {
+    color: yellow;
+}
+
+/* SECTION GLOBAL */
+section {
+    min-height: 100vh;
+    padding: 100px 20px 40px; /* biar tidak ketutup header */
+}
+
+section.home {
+    position: relative;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-image: url("fa99cf4f-cd3b-4016-9385-9ba132c0d06a (1).png");
+    display: flex;
+    align-items: center;
+}
+
+/* OVERLAY GELAP */
+section.home::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* angka 0.5 bisa diubah */
+    z-index: 1;
+}
+
+/* BIAR TEXT DI ATAS OVERLAY */
+.kotakbio {
+    position: relative;
+    z-index: 2;
+}
+
+.namabio {
+    font-size: 42px;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.deskbio {
+    color: #e0f7fa;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+section.project {
+    position: relative;
+    background-image: url("fa99cf4f-cd3b-4016-9385-9ba132c0d06a (1).png");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    text-align: center;
+    color: white;
+}
+
+section.project {
+    min-height: auto;
+    padding: 80px 20px;
+}
+
+/* OVERLAY GELAP */
+section.project::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+/* BIAR TEXT DI ATAS */
+.deskproject {
+    position: relative;
+    z-index: 2;
+}
+
+/* TUTORIAL */
+section.tutorial {
+    background-color: #ffffff;
+}
+
+.desktutorial {
+    display: flex;
+    gap: 20px;
+    width: 90%;
+    margin: auto;
+}
+
+.tutorial {
+    flex: 1;
+    text-align: left;
+}
+
+.tutorial h3 {
+    margin-bottom: 15px;
+}
+
+.tutorial p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.dokumentasi {
+    flex: 1;
+}
+
+.dokumentasi img {
+    width: 100%;
+    margin-bottom: 10px;
+    border-radius: 15px;
+}
+
+/* PROFILE */
+section.profile {
+    background-color: #f5f5f5;
+}
+
+.cardprofile {
+    background-color: rgba(217, 130, 68, 0.85);
+    padding: 20px;
+    width: 300px;
+    margin: 20px auto;
+    text-align: center;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.imgprofile img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.deskprofile h3 {
+    margin-top: 10px;
+}
+
+.medsos {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.medsos a {
+    text-decoration: none;
+    padding: 10px;
+    font-size: 24px;
+    color: black;
+}
+
+/* HOVER MEDSOS */
+.medsos a:hover {
+    color: red;
+}
+
+/* RESPONSIVE (HP) */
+@media (max-width: 768px) {
+
+    .kotakbio {
+        width: 90%;
+        margin: auto;
+        text-align: center;
+    }
+
+    .namabio {
+        font-size: 28px;
+    }
+
+    .deskbio {
+        font-size: 16px;
+    }
+
+    .deskproject {
+        width: 90%;
+    }
+
+    .desktutorial {
+        flex-direction: column;
+    }
+
+    header {
+        flex-direction: column;
+        height: auto;
+        padding: 10px;
+    }
+
+    nav {
+        margin-top: 5px;
+    }
+
+    nav a {
+        margin: 0 10px;
+    }
+}

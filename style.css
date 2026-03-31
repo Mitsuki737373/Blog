@@ -1,4 +1,4 @@
-/* RESET DASAR */
+/* RESET */
 * {
     margin: 0;
     padding: 0;
@@ -10,7 +10,17 @@ html {
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: #021e0f;
+    color: #eafff3;
+}
+
+/* COLOR SYSTEM */
+:root {
+    --primary: #22c55e;
+    --secondary: #16a34a;
+    --dark: #052e16;
+    --glass: rgba(255, 255, 255, 0.08);
 }
 
 /* HEADER */
@@ -19,106 +29,111 @@ header {
     justify-content: space-between;
     align-items: center;
     position: fixed;
-    height: 60px;
     width: 100%;
-    background-color: rgb(79, 108, 224);
+    height: 65px;
     padding: 0 30px;
+
+    background: rgba(5, 46, 22, 0.6);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+
     z-index: 1000;
 }
 
 .banner a {
-    color: white;
     font-size: 24px;
-    text-decoration: none;
     font-weight: bold;
+    color: #bbf7d0;
+    text-decoration: none;
 }
 
 nav a {
-    color: white;
-    font-size: 18px;
+    color: #dcfce7;
     margin-left: 20px;
     text-decoration: none;
+    position: relative;
+    transition: 0.3s;
+    vertical-align: middle;
 }
 
-/* HOVER EFFECT */
-nav a:hover {
-    color: yellow;
+/* UNDERLINE ANIMATION */
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    left: 0;
+    bottom: -5px;
+    background-color: var(--primary);
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
 }
 
 /* SECTION GLOBAL */
 section {
     min-height: 100vh;
-    padding: 100px 20px 40px; /* biar tidak ketutup header */
+    padding: 100px 20px 40px;
 }
 
+/* HOME */
 section.home {
     position: relative;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    background-image: url("fa99cf4f-cd3b-4016-9385-9ba132c0d06a (1).png");
+    background: url("fa99cf4f-cd3b-4016-9385-9ba132c0d06a (1).png") center/cover no-repeat fixed;
     display: flex;
     align-items: center;
 }
 
-/* OVERLAY GELAP */
 section.home::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.5); /* angka 0.5 bisa diubah */
-    z-index: 1;
+    inset: 0;
+    background: linear-gradient(
+        rgba(2, 30, 15, 0.7),
+        rgba(2, 30, 15, 0.9)
+    );
 }
 
-/* BIAR TEXT DI ATAS OVERLAY */
+/* TEXT BOX */
 .kotakbio {
     position: relative;
     z-index: 2;
+    max-width: 600px;
+    backdrop-filter: blur(12px);
+    background: var(--glass);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
 }
 
 .namabio {
     font-size: 42px;
-    color: white;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
+    color: #bbf7d0;
 }
 
 .deskbio {
-    color: #e0f7fa;
     font-size: 18px;
-    line-height: 1.6;
+    color: #d1fae5;
 }
 
+/* PROJECT */
 section.project {
     position: relative;
-    background-image: url("fa99cf4f-cd3b-4016-9385-9ba132c0d06a (1).png");
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+    background: url("fa99cf4f-cd3b-4016-9385-9ba132c0d06a (1).png") center/cover no-repeat fixed;
     text-align: center;
-    color: white;
-}
-
-section.project {
-    min-height: auto;
     padding: 80px 20px;
 }
 
-/* OVERLAY GELAP */
 section.project::before {
     content: "";
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.6);
-    z-index: 1;
+    inset: 0;
+    background: rgba(0, 50, 20, 0.75);
 }
 
-/* BIAR TEXT DI ATAS */
 .deskproject {
     position: relative;
     z-index: 2;
@@ -126,28 +141,27 @@ section.project::before {
 
 /* TUTORIAL */
 section.tutorial {
-    background-color: #ffffff;
+    background: linear-gradient(135deg, #064e3b, #022c22);
 }
 
 .desktutorial {
     display: flex;
-    gap: 20px;
+    gap: 25px;
     width: 90%;
     margin: auto;
 }
 
-.tutorial {
+.isi-tutorial {
     flex: 1;
-    text-align: left;
 }
 
-.tutorial h3 {
+.isi-tutorial h3 {
     margin-bottom: 15px;
 }
 
-.tutorial p {
+.isi-tutorial p {
+    line-height: 1.7;
     margin-bottom: 15px;
-    line-height: 1.6;
 }
 
 .dokumentasi {
@@ -156,23 +170,33 @@ section.tutorial {
 
 .dokumentasi img {
     width: 100%;
-    margin-bottom: 10px;
     border-radius: 15px;
+    transition: 0.3s;
+}
+
+.dokumentasi img:hover {
+    transform: scale(1.05);
 }
 
 /* PROFILE */
 section.profile {
-    background-color: #f5f5f5;
+    background: #022c22;
 }
 
 .cardprofile {
-    background-color: rgba(217, 130, 68, 0.85);
+    background: var(--glass);
+    backdrop-filter: blur(10px);
     padding: 20px;
-    width: 300px;
+    width: 280px;
     margin: 20px auto;
-    text-align: center;
     border-radius: 20px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.cardprofile:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(34, 197, 94, 0.3);
 }
 
 .imgprofile img {
@@ -184,44 +208,24 @@ section.profile {
     margin-top: 10px;
 }
 
+/* SOSMED */
 .medsos {
-    text-align: center;
     margin-top: 20px;
 }
 
 .medsos a {
-    text-decoration: none;
-    padding: 10px;
-    font-size: 24px;
-    color: black;
+    margin: 0 10px;
+    font-size: 22px;
+    color: #bbf7d0;
+    transition: 0.3s;
 }
 
-/* HOVER MEDSOS */
 .medsos a:hover {
-    color: red;
+    color: var(--primary);
 }
 
-/* RESPONSIVE (HP) */
+/* RESPONSIVE */
 @media (max-width: 768px) {
-
-    .kotakbio {
-        width: 90%;
-        margin: auto;
-        text-align: center;
-    }
-
-    .namabio {
-        font-size: 28px;
-    }
-
-    .deskbio {
-        font-size: 16px;
-    }
-
-    .deskproject {
-        width: 90%;
-    }
-
     .desktutorial {
         flex-direction: column;
     }
@@ -233,10 +237,40 @@ section.profile {
     }
 
     nav {
-        margin-top: 5px;
+        margin-top: 10px;
     }
 
-    nav a {
-        margin: 0 10px;
+    .namabio {
+        font-size: 28px;
     }
+
+    .kotakbio {
+        width: 90%;
+        margin: auto;
+        text-align: center;
+    }
+}
+.tiktok {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #bbf7d0;
+    transition: 0.3s;
+}
+.dokumentasi {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 kolom */
+    gap: 10px;
+}
+.dokumentasi img:hover {
+    transform: scale(1.05);
+}
+.dokumentasi img {
+    aspect-ratio: 1/1; /* jadi kotak */
+}
+nav img {
+    width: auto;
+    height: 80px;
 }
